@@ -1,0 +1,21 @@
+﻿@page "/exhibits"
+@inject MuseumDataService Data
+
+<h2>Экспонаты музея</h2>
+
+<div class="row">
+    @foreach (var e in Data.Exhibits)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <img src="@e.ImageUrl" class="card-img-top" alt="@e.Name" />
+                <div class="card-body">
+                    <h5 class="card-title">@e.Name</h5>
+                    <p class="card-text">@e.Description</p>
+                    <p><strong>Категория:</strong> @e.Category</p>
+                    <p><strong>Местоположение:</strong> @e.Latitude , @e.Longitude</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

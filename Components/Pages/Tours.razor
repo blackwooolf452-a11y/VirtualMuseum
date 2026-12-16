@@ -1,0 +1,46 @@
+﻿@page "/tours"
+@inject MuseumDataService Data
+@rendermode InteractiveServer
+
+<h2>Управление турами</h2>
+
+<div class="mb-3">
+    <input placeholder="Название тура" @bind="newTour.Title" class="form-control mb-2" />
+    <input type="date" @bind="newTour.ScheduledDate" class="form-control mb-2" />
+    <input placeholder="Имя гида" @bind="newTour.GuideName" class="form-control mb-2" />
+    <button class="btn btn-primary" @onclick="AddTour">Добавить</button>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Дата</th>
+            <th>Гид</th>
+            <th>Действие</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Data.Tours)
+        {
+            <tr>
+                <td>@t.Title</td>
+                <td>@t.ScheduledDate.ToString("yyyy-MM-dd")</td>
+                <td>@t.GuideName</td>
+                <td>
+                    <button class="btn btn-danger btn-sm" @onclick="() => Data.RemoveTour(t.Id)">Удалить</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    Tour newTour = new();
+
+    void AddTour()
+    {
+        Data.AddTour(newTour);
+        newTour = new Tour();
+    }
+}

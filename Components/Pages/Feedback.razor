@@ -1,0 +1,34 @@
+﻿@page "/feedback"
+@inject MuseumDataService Data
+@rendermode InteractiveServer
+
+<h2>Отзывы посетителей</h2>
+
+<div class="mb-3">
+    <input placeholder="Полное имя" @bind="visitor.FullName" class="form-control mb-2" />
+    <input placeholder="Эл. почта" @bind="visitor.Email" class="form-control mb-2" />
+    <textarea placeholder="Ваш отзыв" @bind="visitor.Feedback" class="form-control mb-2"></textarea>
+    <label>Оценка (1–5):</label>
+    <input type="number" min="1" max="5" @bind="visitor.Rating" class="form-control mb-2" />
+    <button class="btn btn-primary" @onclick="Submit">Отправить</button>
+</div>
+
+<h4>Список отзывов</h4>
+<ul>
+    @foreach (var v in Data.Visitors)
+    {
+        <li>
+            <strong>@v.FullName</strong> (@v.Email) — @v.Feedback — Оценка: @v.Rating/5
+        </li>
+    }
+</ul>
+
+@code {
+    Visitor visitor = new();
+
+    void Submit()
+    {
+        Data.AddVisitor(visitor);
+        visitor = new Visitor();
+    }
+}
